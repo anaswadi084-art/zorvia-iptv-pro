@@ -152,6 +152,9 @@
   var q = new URLSearchParams(location.search);
   // Google Play build of the app: free with ads, nothing to pay here
   var edPlay = q.get('ed') === 'play';
+  // Google Play edition: no links to the sales pages of the site
+  function noHome(){ document.querySelectorAll('a[href="./"]').forEach(function(l){ if (l.classList.contains('brand')) l.removeAttribute('href'); else l.style.display = 'none'; }); }
+  if (edPlay) noHome();
   if (q.get('mac')) $('mac').value = q.get('mac');
   var qk = q.get('code') || q.get('key');
   if (qk) $('key').value = qk;
@@ -173,6 +176,7 @@
     $('dMac').textContent = String(j.mac || '').toUpperCase(); $('pMac').textContent = String(j.mac || '').toUpperCase(); $('dCode').textContent = j.device;
     var active = j.status === 'active';
     var play = edPlay || j.edition === 'play';
+    if (play) noHome();
     $('dStatus').textContent = active ? 'Activated ✓' : (j.status === 'revoked' ? 'Blocked' : (play ? 'Free (Google Play)' : 'Free trial'));
     $('price').textContent = j.price.replace('.', '.') + '€';
     $('payLink').href = 'buy.html?device=' + encodeURIComponent(j.device);
