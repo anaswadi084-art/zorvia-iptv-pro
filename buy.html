@@ -54,6 +54,9 @@
   footer{border-top:1px solid var(--line);color:var(--t2);font-size:14px}
   footer .bar{display:block}
 </style>
+<!-- Microsoft Advertising UET (consent: denied by default, no ad cookies) -->
+<script>window.uetq=window.uetq||[];window.uetq.push('consent','default',{'ad_storage':'denied'});</script>
+<script>(function(w,d,t,u,o){w[u]=w[u]||[],o.ts=(new Date).getTime();var n=d.createElement(t);n.src="https://bat.bing.net/bat.js?ti="+o.ti+("uetq"!=u?"&q="+u:""),n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&"loaded"!==s&&"complete"!==s||(o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad"),n.onload=n.onreadystatechange=null)};var i=d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n,i)})(window,document,"script","uetq",{ti:"343290046",enableAutoSpaTracking:true});</script>
 </head>
 <body>
 <header><div class="bar">
@@ -172,7 +175,7 @@
         },
         onApprove: function(data, actions){
           return post('/api/pay/capture', {orderID: data.orderID}).then(function(j){
-            if (j.ok) return show('ok', j.device);
+            if (j.ok) { try { window.uetq = window.uetq || []; window.uetq.push('event', 'purchase', {revenue_value: 7.99, currency: 'EUR'}); } catch (e) {} return show('ok', j.device); }
             if (j.pending) return show('wait');
             if (j.declined) return actions.restart();
             setErr(j.error || 'Something went wrong. Please contact us.');
