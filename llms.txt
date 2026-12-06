@@ -1,0 +1,33 @@
+# Zorvia Player
+
+> Zorvia Player (also sold as Zorvia IPTV Pro) is a media player app for Fire TV Stick, Android TV, Google TV, Android phones and Windows PC. It plays playlists the user already has: M3U / M3U8 links, Xtream Codes logins and MAC portals. It is a player only: it includes no channels, films or subscriptions.
+
+Key facts:
+- Price: 7-day free trial, then a one-time payment of 7.99 EUR for lifetime activation on one device. No monthly subscription.
+- Devices: Amazon Fire TV Stick, Android TV, Google TV / Chromecast with Google TV, Android TV boxes, Android phones and tablets, Windows 10 and 11 (64-bit).
+- Not supported directly: Samsung (Tizen) and LG (webOS) smart TVs. Use a Fire TV Stick or Google TV device on those TVs.
+- Formats: M3U and M3U8 playlists (including get.php links), Xtream Codes (server + username + password), MAC portal, HLS, MPEG-TS, MP4, MKV.
+- Features: live TV with TV guide (EPG), movies and series sections, add a playlist from your phone.
+- Languages: French and English. Main markets: France, Belgium, Switzerland and the rest of Europe.
+- Content: Zorvia does not sell or provide channels or playlists. Users must use content they are legally allowed to watch.
+
+## Main pages
+- [Home](https://zorviaplayer.site/): overview, screenshots, FAQ and download
+- [Buy / activate](https://zorviaplayer.site/buy.html): lifetime activation for 7.99 EUR
+- [M3U player](https://zorviaplayer.site/m3u-player.html): how to open an M3U playlist on TV, Fire TV and PC
+- [Xtream Codes player](https://zorviaplayer.site/xtream-codes-player.html): how to log in with Xtream Codes
+- [MAC portal player](https://zorviaplayer.site/mac-portal-player.html): using a MAC portal
+- [Player for Fire TV Stick](https://zorviaplayer.site/iptv-player-firestick.html): install guide for Fire TV
+- [Player for Android TV](https://zorviaplayer.site/iptv-player-android-tv.html): install guide for Android TV and Google TV
+- [Player for Windows](https://zorviaplayer.site/iptv-player-windows.html): Windows 10 / 11 version
+
+## French pages
+- [Lecteur M3U et Xtream](https://zorviaplayer.site/lecteur-iptv.html)
+- [Lecteur pour Fire TV Stick](https://zorviaplayer.site/lecteur-iptv-fire-tv-stick.html)
+- [Lecteur pour Android TV](https://zorviaplayer.site/lecteur-iptv-android-tv.html)
+- [Lecteur pour PC Windows](https://zorviaplayer.site/lecteur-iptv-pc-windows.html)
+
+## Support and policies
+- [Contact](https://zorviaplayer.site/contact.html)
+- [Privacy policy](https://zorviaplayer.site/privacy.html)
+- [Terms](https://zorviaplayer.site/terms.html)
