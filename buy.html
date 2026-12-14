@@ -140,7 +140,13 @@
     if (!c.enabled || !c.clientId) return fail('Online payment is not available right now. Please try again later or <a href="contact.html">contact us</a>.');
     if (c.env !== 'live') $('testNote').classList.remove('hidden');
     var money = function(v){ return String(v).replace(/\.00$/, '') + ' €'; };
-    $('price').textContent = money(c.price);
+    $('price').textContent = money(c.price); window.zvPrice = c.price;
+    // 1-year plan (sent by the server for a limited time; lifetime again by itself when it ends)
+    if (c.plan && c.plan.days) {
+      var pl = document.querySelector('.price .muted'); if (pl) pl.textContent = 'for 1 year';
+      document.querySelectorAll('li').forEach(function(li){ if (li.textContent === 'Lifetime licence for one device') li.textContent = 'Licence for one device, valid 1 year'; });
+      document.title = 'Buy Zorvia Pro — 1-year licence';
+    }
     if (c.offer && c.offerEnd) {
       $('offer').textContent = String(c.offerName || 'Offer').toUpperCase();
       $('offer').classList.remove('hidden');
@@ -175,7 +181,7 @@
         },
         onApprove: function(data, actions){
           return post('/api/pay/capture', {orderID: data.orderID}).then(function(j){
-            if (j.ok) { try { window.uetq = window.uetq || []; window.uetq.push('event', 'purchase', {revenue_value: 7.99, currency: 'EUR'}); } catch (e) {} return show('ok', j.device); }
+            if (j.ok) { try { window.uetq = window.uetq || []; window.uetq.push('event', 'purchase', {revenue_value: Number(window.zvPrice || 7.99), currency: 'EUR'}); } catch (e) {} return show('ok', j.device); }
             if (j.pending) return show('wait');
             if (j.declined) return actions.restart();
             setErr(j.error || 'Something went wrong. Please contact us.');
