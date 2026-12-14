@@ -535,6 +535,19 @@
     if (e.isIntersecting && e.target.id in map) dock.forEach((a, i) => a.classList.toggle('on', i === map[e.target.id]));
   }), {threshold: .25});
   ['showcase', 'premium', 'faq'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  // 1-year plan: the server says when it is on sale (until 21 Dec 2026); the page shows lifetime again by itself afterwards
+  fetch(`${API}/api/pay/config`, {cache: 'no-store'}).then(r => r.json()).then(c => {
+    if (!c.plan || !c.plan.days) return;
+    const p = String(c.price).replace(/\.00$/, '') + '€';
+    document.querySelectorAll('.zp').forEach(e => e.textContent = p);
+    const swaps = [[' one time · lifetime license · no subscription', ' for 1 year · no subscription'], ['ONE TIME · LIFETIME', '1 YEAR'], ['LIFETIME', '1 YEAR'],
+      [' lifetime for this PC', ' for 1 year on this PC'], [' once and works for life on that device', ' and works for 1 year on that device'], ['Buy lifetime · ', 'Buy 1 year · '],
+      ['One payment, lifetime licence', 'One payment, 1-year licence']];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(t => { let x = t.nodeValue, y = x; swaps.forEach(([a, b]) => { if (y.includes(a)) y = y.split(a).join(b); }); if (y !== x) t.nodeValue = y; });
+    const pb = document.querySelector('.pricebar'); if (pb) pb.setAttribute('aria-label', '1-year license, get Pro');
+  }).catch(() => {});
 </script>
 </body>
 </html>
