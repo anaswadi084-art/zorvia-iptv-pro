@@ -542,7 +542,7 @@
     document.querySelectorAll('.zp').forEach(e => e.textContent = p);
     const swaps = [[' one time · lifetime license · no subscription', ' for 1 year · no subscription'], ['ONE TIME · LIFETIME', '1 YEAR'], ['LIFETIME', '1 YEAR'],
       [' lifetime for this PC', ' for 1 year on this PC'], [' once and works for life on that device', ' and works for 1 year on that device'], ['Buy lifetime · ', 'Buy 1 year · '],
-      ['One payment, lifetime licence', 'One payment, 1-year licence']];
+      ['One payment, lifetime licence', 'One payment, 1-year licence'], ['Pay once, use forever.', 'Pay once, use it for 1 year.'], ['then one payment for life', 'then one payment for 1 year']];
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
     nodes.forEach(t => { let x = t.nodeValue, y = x; swaps.forEach(([a, b]) => { if (y.includes(a)) y = y.split(a).join(b); }); if (y !== x) t.nodeValue = y; });
