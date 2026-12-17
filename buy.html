@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buy Zorvia Pro — lifetime licence</title>
-<meta name="description" content="Unlock Zorvia Pro on your device: one payment, lifetime licence, activated automatically after payment.">
+<meta name="description" content="Unlock Zorvia Pro on your device: one payment, lifetime licence. Pay by bank transfer, Wise or crypto.">
 <link rel="canonical" href="https://zorviaplayer.site/buy.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b0e14">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zorvia IPTV Pro">
 <meta property="og:title" content="Buy Zorvia Pro — lifetime licence">
-<meta property="og:description" content="One payment, lifetime licence, activated automatically.">
+<meta property="og:description" content="One payment, lifetime licence. Pay by bank transfer, Wise or crypto.">
 <meta property="og:url" content="https://zorviaplayer.site/buy.html">
 <meta property="og:image" content="https://zorviaplayer.site/og.jpg">
 <style>
@@ -67,45 +67,36 @@
 <main>
   <section id="buy">
     <h1>Unlock Zorvia Pro</h1>
-    <p class="muted">One payment. Your device is activated automatically, no code to type.</p>
+    <p class="muted">One payment, for life on one device. No subscription.</p>
 
     <div class="card">
-      <div id="offer" class="offer hidden"></div>
       <div class="price"><b id="price">7.99 €</b><span class="muted">once · lifetime</span></div>
-      <p id="offerLine" class="hint hidden" style="margin-top:8px"></p>
       <ul class="ticks">
         <li>Lifetime licence for one device</li>
         <li>All future updates included</li>
         <li>No ads, no subscription</li>
       </ul>
+      <p class="hint" style="margin-top:10px">Zorvia is a player only: no channels, films or playlists are included or sold.</p>
     </div>
 
     <div class="card">
-      <div id="testNote" class="test hidden" role="note">Test mode: no real money is taken.</div>
-      <label for="dev" style="margin-top:12px">Your device code</label>
+      <label for="dev">Your device code</label>
       <input id="dev" placeholder="ZRV-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="13" aria-describedby="devHint devErr">
       <div class="hint" id="devHint">Open Zorvia on the device you want to unlock. The code is shown on the <b>Activate</b> screen.</div>
       <div class="err" id="devErr" role="alert"></div>
-      <div id="pp" aria-live="polite"><p class="muted" id="ppLoading">Loading payment options…</p></div>
-      <p class="hint">Secure payment by PayPal: pay with your PayPal account or a bank card. By paying you accept the <a href="terms.html">terms of use</a>.</p>
+      <button class="btn gold" id="go" type="button" style="width:100%;justify-content:center;margin-top:14px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:16px">Continue to payment</button>
+      <p class="hint">You can pay by <b>bank transfer</b>, <b>Wise</b> or <b>crypto</b>. The next page shows the payment details and your reference. Your device is unlocked as soon as we receive the payment (usually within 24 hours). By paying you accept the <a href="terms.html">terms of use</a>.</p>
     </div>
 
-    <p class="muted" style="font-size:14px">A question? <a href="contact.html">Contact us</a>.</p>
+    <p class="muted" style="font-size:14px">A question? Write to us on <a href="https://wa.me/15819062779?text=Bonjour%20%F0%9F%91%8B%20Zorvia%20Player" target="_blank" rel="noopener">WhatsApp</a> or <a href="contact.html">contact us</a>.</p>
   </section>
 
   <section id="ok" class="hidden done card" tabindex="-1">
     <div class="ok" aria-hidden="true">✓</div>
-    <h1 style="font-size:26px">Payment received</h1>
-    <p>Device <b class="mono" id="okDev"></b> is now activated.</p>
+    <h1 style="font-size:26px">Already activated</h1>
+    <p>Device <b class="mono" id="okDev"></b> is already activated: nothing to pay.</p>
     <p class="muted">Open Zorvia and press <b>Check now</b> on the Activate screen (or just restart the app). It needs an internet connection.</p>
-    <p class="muted" style="font-size:14px">PayPal sends you a receipt by email. Keep it: it shows your order number.</p>
     <a class="btn" href="./">Back to home</a>
-  </section>
-
-  <section id="wait" class="hidden done card" tabindex="-1">
-    <div class="ok" aria-hidden="true" style="color:var(--gold);background:rgba(245,225,108,.12)">…</div>
-    <h1 style="font-size:26px">Payment being checked</h1>
-    <p class="muted">PayPal is still checking this payment. Your device will be activated as soon as it is confirmed. If it takes more than a day, <a href="contact.html">contact us</a> with your PayPal receipt.</p>
   </section>
 </main>
 
@@ -118,81 +109,34 @@
 (function(){
   var API = 'https://zorvia-api.anaswadi084.workers.dev';
   var $ = function(id){ return document.getElementById(id); };
-  var dev = $('dev'), err = $('devErr');
+  var dev = $('dev'), err = $('devErr'), go = $('go');
 
   try { var q = new URLSearchParams(location.search).get('device'); if (q) dev.value = q; } catch(e){}
 
   function clean(v){ return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function fmtDev(v){ var c = clean(v); if (c.indexOf('ZRV') !== 0) c = 'ZRV' + c.replace(/^Z?R?V?/, ''); c = c.slice(0, 11); return [c.slice(0,3), c.slice(3,7), c.slice(7,11)].filter(Boolean).join('-'); }
   function valid(){ return /^ZRV-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(dev.value); }
-  function setErr(m){ err.textContent = m || ''; dev.setAttribute('aria-invalid', m ? 'true' : 'false'); }
+  function setErr(m){ err.innerHTML = ''; err.textContent = m || ''; dev.setAttribute('aria-invalid', m ? 'true' : 'false'); }
   dev.addEventListener('input', function(){ var p = dev.selectionStart === dev.value.length; dev.value = fmtDev(dev.value); if (p) dev.selectionStart = dev.selectionEnd = dev.value.length; setErr(''); });
   if (dev.value) dev.value = fmtDev(dev.value);
 
-  function post(path, body){
-    return fetch(API + path, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body)})
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok && !j.already) throw new Error(j.error || j.detail || 'Server error, please try again.'); return j; }); });
-  }
-  function show(id, devCode){ $('buy').classList.add('hidden'); if (devCode) $('okDev').textContent = devCode; var s = $(id); s.classList.remove('hidden'); s.focus(); window.scrollTo(0, 0); }
-  function fail(m){ $('ppLoading') && ($('ppLoading').textContent = ''); var p = $('pp'); p.innerHTML = '<p class="err">' + m + '</p>'; }
-
   fetch(API + '/api/pay/config').then(function(r){ return r.json(); }).then(function(c){
-    if (!c.enabled || !c.clientId) return fail('Online payment is not available right now. Please try again later or <a href="contact.html">contact us</a>.');
-    if (c.env !== 'live') $('testNote').classList.remove('hidden');
-    var money = function(v){ return String(v).replace(/\.00$/, '') + ' €'; };
-    $('price').textContent = money(c.price); window.zvPrice = c.price;
-    // 1-year plan (sent by the server for a limited time; lifetime again by itself when it ends)
-    if (c.plan && c.plan.days) {
-      var pl = document.querySelector('.price .muted'); if (pl) pl.textContent = 'for 1 year';
-      document.querySelectorAll('li').forEach(function(li){ if (li.textContent === 'Lifetime licence for one device') li.textContent = 'Licence for one device, valid 1 year'; });
-      document.title = 'Buy Zorvia Pro — 1-year licence';
-    }
-    if (c.offer && c.offerEnd) {
-      $('offer').textContent = String(c.offerName || 'Offer').toUpperCase();
-      $('offer').classList.remove('hidden');
-      var end = new Date(c.offerEnd - 1);
-      var line = function(){
-        var left = c.offerEnd - Date.now();
-        if (left <= 0) { location.reload(); return; }
-        var d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4);
-        $('offerLine').textContent = 'Offer price until ' + end.toLocaleDateString('en-GB', {day: 'numeric', month: 'long'}) + ', then ' + money(c.regular) + '. Ends in ' + (d ? d + 'd ' : '') + h + 'h ' + m + 'm.';
-      };
-      line(); setInterval(line, 30000);
-      $('offerLine').classList.remove('hidden');
-    }
-    var s = document.createElement('script');
-    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(c.clientId) + '&currency=' + encodeURIComponent(c.currency) + '&intent=capture&components=buttons';
-    s.onerror = function(){ fail('PayPal could not load. Check your connection or disable your ad blocker, then reload the page.'); };
-    s.onload = function(){
-      $('pp').innerHTML = '';
-      paypal.Buttons({
-        style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay', height: 48 },
-        onClick: function(data, actions){
-          if (!valid()) { setErr('Enter the device code shown in the app, like ZRV-AB12-CD34.'); dev.focus(); return actions.reject(); }
-          setErr(''); return actions.resolve();
-        },
-        createOrder: function(){
-          var src = '';
-          try { var q = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24); var o = JSON.parse(localStorage.getItem('zv_src') || 'null'); src = q || (o && Date.now() - o.t < 30 * 864e5 ? o.s : ''); } catch (e) {}
-          return post('/api/pay/create', {device: dev.value, src: src}).then(function(j){
-            if (j.already) { show('ok', j.device); throw new Error('already active'); }
-            return j.id;
-          });
-        },
-        onApprove: function(data, actions){
-          return post('/api/pay/capture', {orderID: data.orderID}).then(function(j){
-            if (j.ok) { try { window.uetq = window.uetq || []; window.uetq.push('event', 'purchase', {revenue_value: Number(window.zvPrice || 7.99), currency: 'EUR'}); } catch (e) {} return show('ok', j.device); }
-            if (j.pending) return show('wait');
-            if (j.declined) return actions.restart();
-            setErr(j.error || 'Something went wrong. Please contact us.');
-          }).catch(function(e){ setErr(e.message); });
-        },
-        onCancel: function(){ setErr('Payment cancelled. You were not charged.'); },
-        onError: function(e){ if (String(e && e.message || e).indexOf('already active') < 0) setErr('PayPal error. Please try again, or contact us.'); }
-      }).render('#pp');
-    };
-    document.head.appendChild(s);
-  }).catch(function(){ fail('Could not reach the server. Check your connection and reload the page.'); });
+    if (c && c.price) $('price').textContent = String(c.price).replace(/\.00$/, '') + ' €';
+  }).catch(function(){});
+
+  go.addEventListener('click', function(){
+    if (!valid()) { setErr('Enter the device code shown in the app, like ZRV-AB12-CD34.'); dev.focus(); return; }
+    setErr(''); go.disabled = true; go.textContent = 'Please wait…';
+    var lang = /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+    fetch(API + '/api/link/start', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({device: dev.value, lang: lang})})
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(j){
+        if (j.already) { $('buy').classList.add('hidden'); $('okDev').textContent = j.device; $('ok').classList.remove('hidden'); $('ok').focus(); return; }
+        if (j.code) { location.href = API + '/pay/' + j.code; return; }
+        throw new Error(j.error || 'Server error, please try again.');
+      })
+      .catch(function(e){ setErr(e.message || 'Could not reach the server. Check your connection and try again.'); go.disabled = false; go.textContent = 'Continue to payment'; });
+  });
 })();
 </script>
 <style>.zv-wa{position:fixed;right:18px;bottom:18px}@media (max-width:860px){.zv-wa{bottom:86px;right:14px}}</style>
