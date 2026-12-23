@@ -46,6 +46,7 @@
   .chip{background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:600 14px ui-monospace,Consolas,monospace}
   .pay{background:linear-gradient(135deg,rgba(245,225,108,.14),rgba(245,225,108,.04));border-color:rgba(245,225,108,.35)}
   .hidden{display:none!important}
+.edplay .zv-wa,.edplay a[href="contact.html"]{display:none!important}
   .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .irow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab cp" "val cp";column-gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
   .irow:first-child{border-top:0}
@@ -153,7 +154,7 @@
   // Google Play build of the app: free with ads, nothing to pay here
   var edPlay = q.get('ed') === 'play';
   // Google Play edition: no links to the sales pages of the site
-  function noHome(){ document.querySelectorAll('a[href="./"]').forEach(function(l){ if (l.classList.contains('brand')) l.removeAttribute('href'); else l.style.display = 'none'; }); }
+  function noHome(){ document.querySelectorAll('a[href="./"]').forEach(function(l){ if (l.classList.contains('brand')) l.removeAttribute('href'); else l.style.display = 'none'; }); document.documentElement.classList.add('edplay'); }
   if (edPlay) noHome();
   if (q.get('mac')) $('mac').value = q.get('mac');
   var qk = q.get('code') || q.get('key');
